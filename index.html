@@ -654,9 +654,10 @@
       name: "Ababeel Mobiles",
       tagline: "Mobile Repairing & Accessories • Mughalsarai, Chandauli (232101)",
       logoUrl: "1000162246_2.jpg",
-      phone: "918573997350",       // Replace with your 10-digit number (keep 91 prefix)
-      whatsapp: "918573997350",    // Replace with your WhatsApp number (keep 91 prefix)
+      phone: "",
+      whatsapp: "https://ababeel-wa-redirect.ababeelmobiless.workers.dev",
       whatsappMessage: "Hello Ababeel Mobiles, I need help with my phone repair / accessories.",
+      whatsappRedirectUrl: "https://ababeel-wa-redirect.ababeelmobiless.workers.dev",
       address: "Mughalsarai, Chandauli, Uttar Pradesh 232101",
       mapsUrl: "https://www.google.co.in/maps/dir//Ababeel+Mobiles,+Lot+Number+2,+near+anad+hospital,+Pandit+Deen+Dayal+Upadhyaya+Nagar,+Uttar+Pradesh+232101/@26.848692,80.9425128,10z/data=!4m8!4m7!1m0!1m5!1m1!1s0x398e3b1a5c976393:0x3a0ec96e39571cb3!2m2!1d83.1188079!2d25.2852683?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
       googleReviewUrl: "https://g.page/r/CbMcVzluyQ46ECE/review", // Replace with your Google Business review link
@@ -681,8 +682,10 @@
     const cleanPhone = SHOP_CONFIG.phone.replace(/[^\d+]/g, "");
     const cleanWA = SHOP_CONFIG.whatsapp.replace(/\D/g, "");
     document.getElementById("callLink").href = `tel:+${cleanPhone.replace(/^\+/, "")}`;
-    document.getElementById("whatsappLink").href =
-      `https://wa.me/${cleanWA}?text=${encodeURIComponent(SHOP_CONFIG.whatsappMessage)}`;
+    document.getElementById("whatsappLink").href = SHOP_CONFIG.whatsappRedirectUrl
+  ? `${SHOP_CONFIG.whatsappRedirectUrl}?text=${encodeURIComponent(SHOP_CONFIG.whatsappMessage)}`
+  : `https://wa.me/${cleanWA}?text=${encodeURIComponent(SHOP_CONFIG.whatsappMessage)}`;
+
 
     const igLink = document.getElementById("instagramLink");
     const fbLink = document.getElementById("facebookLink");
